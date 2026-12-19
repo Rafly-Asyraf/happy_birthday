@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff6eb" />
+  <meta name="description" content="Kartu ulang tahun interaktif lucu bertema kucing buat Nisul yang ke-23, mobile-first dengan musik modern dan galeri foto." />
+  <title>Happy 23rd Birthday, Nisul! 🐾</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Cute Cat-Cafe Ambient Backdrop -->
+  <div class="ambient" aria-hidden="true">
+    <div class="paw-pattern"></div>
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+    <div class="floating-doodles" id="floatingDoodles"></div>
+  </div>
+
+  <!-- Interactive Tap Paw-Stamp Layer -->
+  <div class="paw-stamp-layer" id="pawStampLayer" aria-hidden="true"></div>
+
+  <!-- Confetti, Hearts & Paw Canvas -->
+  <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Modern Music Pill -->
+  <button
+    type="button"
+    id="musicToggle"
+    class="music-pill is-hidden"
+    aria-label="Putar atau jeda musik latar"
+    aria-pressed="false"
+  >
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-meta">
+      <strong id="musicTitle">Sunny Paw Groove</strong>
+      <small id="musicSubtitle">Modern Chill</small>
+    </span>
+    <span class="music-icon" aria-hidden="true">
+      <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+        <rect x="6" y="5" width="4" height="14" rx="1.4" />
+        <rect x="14" y="5" width="4" height="14" rx="1.4" />
+      </svg>
+      <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+        <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Opening Screen: Cute Cat Inside Cardboard Box -->
+  <section id="openingScreen" class="opening-screen" aria-label="Pembukaan kejutan kucing pos">
+    <div class="opening-inner">
+      <span class="badge-pill opening-stagger" id="openingBadge">PAKET SPESIAL #23 • VIA KUCING POS</span>
+
+      <div class="box-stage opening-stagger" id="boxStage" role="button" tabindex="0" aria-label="Ketuk kotak 3 kali untuk membuka kejutan kucing">
+        <div class="box-aura" aria-hidden="true"></div>
+
+        <!-- Peeking Cat SVG rising from the box -->
+        <svg class="opening-cat" viewBox="0 0 260 220" width="248" height="210" aria-hidden="true">
+          <!-- Back box interior -->
+          <rect x="46" y="128" width="168" height="72" rx="10" fill="#A9744F" />
+          <!-- Cat body & head rising up -->
+          <g class="box-cat-actor">
+            <!-- Ears -->
+            <g class="ear-left">
+              <path d="M82 96 L70 46 L114 76 Z" fill="#F6C89E" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+              <path d="M85 84 L79 58 L104 75 Z" fill="#F4A7A6" />
+            </g>
+            <g class="ear-right">
+              <path d="M178 96 L190 46 L146 76 Z" fill="#F6C89E" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+              <path d="M175 84 L181 58 L156 75 Z" fill="#F4A7A6" />
+            </g>
+            <!-- Head -->
+            <ellipse cx="130" cy="112" rx="54" ry="44" fill="#FCE0C2" stroke="#5A392E" stroke-width="4" />
+            <!-- Forehead tabby stripes -->
+            <path d="M120 71 V85 M130 69 V88 M140 71 V85" stroke="#D99B66" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Blush cheeks -->
+            <ellipse cx="96" cy="120" rx="10" ry="6" fill="#F29E9A" opacity="0.65" />
+            <ellipse cx="164" cy="120" rx="10" ry="6" fill="#F29E9A" opacity="0.65" />
+            <!-- Eyes (normal & happy) -->
+            <g class="open-eyes-normal">
+              <circle cx="109" cy="110" r="6" fill="#462B25" />
+              <circle cx="111" cy="108" r="2" fill="#FFF" />
+              <circle cx="151" cy="110" r="6" fill="#462B25" />
+              <circle cx="153" cy="108" r="2" fill="#FFF" />
+            </g>
+            <g class="open-eyes-happy">
+              <path d="M101 112 Q109 102 117 112" fill="none" stroke="#462B25" stroke-width="4" stroke-linecap="round" />
+              <path d="M143 112 Q151 102 159 112" fill="none" stroke="#462B25" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <!-- Nose & mouth -->
+            <path d="M125 117 L135 117 L130 123 Z" fill="#E57A76" />
+            <path d="M122 125 Q126 130 130 125 Q134 130 138 125" fill="none" stroke="#5A392E" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <g stroke="#5A392E" stroke-width="2.4" stroke-linecap="round" opacity="0.65">
+              <path d="M84 114 L64 110 M83 122 L63 125" />
+              <path d="M176 114 L196 110 M177 122 L197 125" />
+            </g>
+            <!-- Mini birthday letter held by cat -->
+            <g class="mini-card">
+              <rect x="148" y="102" width="44" height="32" rx="6" transform="rotate(-12 170 118)" fill="#FFFDF8" stroke="#E57A76" stroke-width="2.8" />
+              <path d="M150 108 L170 120 L189 103" fill="none" stroke="#E57A76" stroke-width="2.4" stroke-linejoin="round" />
+              <text x="170" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#c95d59" transform="rotate(-12 170 118)">23</text>
+            </g>
+          </g>
+
+          <!-- Box flaps (flip open) -->
+          <polygon class="box-flap-left" points="42,130 130,130 118,108 26,108" fill="#E5B98A" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+          <polygon class="box-flap-right" points="130,130 218,130 234,108 142,108" fill="#DBA977" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+
+          <!-- Box front face -->
+          <rect x="42" y="130" width="176" height="76" rx="12" fill="#D49E6E" stroke="#5A392E" stroke-width="4" />
+          <!-- Split tape stripe (tears on knock) -->
+          <rect class="tape-left" x="115" y="130" width="15" height="24" rx="2" fill="#FCE7C8" stroke="#5A392E" stroke-width="2.6" />
+          <rect class="tape-right" x="130" y="130" width="15" height="24" rx="2" fill="#FCE7C8" stroke="#5A392E" stroke-width="2.6" />
+          <!-- Cute paw sticker on box -->
+          <g fill="#FFF5EA" opacity="0.88">
+            <circle cx="130" cy="178" r="10" />
+            <circle cx="118" cy="166" r="4.2" />
+            <circle cx="126" cy="160" r="4.2" />
+            <circle cx="134" cy="160" r="4.2" />
+            <circle cx="142" cy="166" r="4.2" />
+          </g>
+          <!-- Hanging paws on box edge -->
+          <g fill="#FCE0C2" stroke="#5A392E" stroke-width="3.6">
+            <ellipse class="box-paw-left" cx="84" cy="133" rx="14" ry="10" />
+            <ellipse class="box-paw-right" cx="176" cy="133" rx="14" ry="10" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3-tap knock progress indicator -->
+      <div class="box-progress opening-stagger" id="boxProgress" aria-label="Progres ketukan kotak">
+        <span class="knock-dot"></span>
+        <span class="knock-dot"></span>
+        <span class="knock-dot"></span>
+      </div>
+      <p class="box-knock-hint opening-stagger" id="boxKnockHint" aria-live="polite"></p>
+
+      <h1 class="opening-title opening-stagger" id="openingTitle">Miaw! Ada paket buat u, Nisul</h1>
+      <p class="opening-subtitle opening-stagger" id="openingSubtitle">
+        Ketuk kotaknya 3x ya, kucingnya agak kaget-an nih.
+      </p>
+
+      <button type="button" id="openBtn" class="btn-primary opening-stagger">
+        <span id="openBtnText">Ketuk Kotak</span>
+        <span id="openBtnCount" class="btn-count">0/3</span>
+        <span aria-hidden="true">🐾</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Story Shell -->
+  <main id="mainContent" class="story-shell" aria-hidden="true">
+    <!-- 1. Hero Section -->
+    <section class="section hero" id="hero">
+      <div class="hero-card reveal-hero">
+        <div class="hero-cat-sticker" aria-hidden="true">
+          <svg viewBox="0 0 120 96" width="84" height="68">
+            <path d="M22 46 L16 14 L44 32 H76 L104 14 L98 46 C104 74 84 90 60 90 C36 90 16 74 22 46 Z" fill="#FCE0C2" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+            <path d="M26 36 L22 22 L38 32 Z" fill="#F4A7A6" />
+            <path d="M94 36 L98 22 L82 32 Z" fill="#F4A7A6" />
+            <path d="M40 50 Q46 43 52 50" fill="none" stroke="#462B25" stroke-width="3.6" stroke-linecap="round" />
+            <circle cx="76" cy="50" r="4.5" fill="#462B25" />
+            <path d="M56 58 L64 58 L60 63 Z" fill="#E57A76" />
+            <path d="M52 66 Q60 72 68 66" fill="none" stroke="#5A392E" stroke-width="2.8" stroke-linecap="round" />
+            <ellipse cx="34" cy="60" rx="8" ry="4.5" fill="#F29E9A" opacity="0.65" />
+            <ellipse cx="86" cy="60" rx="8" ry="4.5" fill="#F29E9A" opacity="0.65" />
+          </svg>
+        </div>
+
+        <span class="badge-pill" id="heroPill">CHAPTER 23 · BIRTHDAY EDITION</span>
+        <p class="hero-prefix" id="heroPrefix">Happy 23rd Birthday,</p>
+        <h1 class="hero-name" id="heroName">Nisul ♡</h1>
+        <p class="hero-tagline" id="heroTagline"></p>
+
+        <a href="#catPlayground" class="hero-scroll">
+          <span id="heroScrollHint">Yuk, lanjut ke bawah. Ada sesuatu buat u!</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. MAIN STAR: Interactive Cat Playground -->
+    <section class="section cat-section" id="catPlayground">
+      <div class="section-head reveal">
+        <span class="eyebrow" id="catEyebrow">MAIN BENTAR YUK</span>
+        <h2 class="section-title" id="catTitle">Kucing ini w suruh nemenin u hari ini</h2>
+        <p class="section-desc" id="catSubtitle"></p>
+      </div>
+
+      <div class="cat-playground-card reveal mood-mager" id="catCard">
+        <!-- Mood meter + stage pill -->
+        <div class="mood-bar-wrap">
+          <div class="mood-bar-label">
+            <span class="mood-stage-pill" id="moodStagePill">Masih Mager 😴</span>
+            <strong id="moodPercent">0%</strong>
+          </div>
+          <div class="mood-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="moodTrack">
+            <div class="mood-fill" id="moodFill"></div>
+          </div>
+        </div>
+
+        <!-- Speech bubble + combo badge -->
+        <div class="bubble-wrap">
+          <div class="speech-bubble" id="catBubble" aria-live="polite">
+            Miaw… katanya Nisul hari ini ultah ya?
+          </div>
+          <span class="combo-badge" id="comboBadge" aria-live="polite">x1</span>
+        </div>
+
+        <!-- Interactive Stage -->
+        <div class="cat-stage" id="catStage" role="group" aria-label="Area main kucing interaktif. Usap kepala, colek telinga, hidung, atau perut.">
+          <!-- Floating reactions inside stage -->
+          <div class="cat-fx-layer" id="catFxLayer" aria-hidden="true"></div>
+          <!-- Laser pointer dot -->
+          <span class="cat-laser-dot" id="laserDot" aria-hidden="true"></span>
+          <!-- Flying Fish Snack -->
+          <div class="toy-fish" id="toyFish" aria-hidden="true">🐟</div>
+          <!-- Bouncing Yarn Ball -->
+          <div class="toy-yarn" id="toyYarn" aria-hidden="true">🧶</div>
+          <!-- Drop zone hint ring -->
+          <div class="drop-ring" aria-hidden="true"><span>Lepas di sini!</span></div>
+
+          <svg class="hero-cat-svg" id="interactiveCat" viewBox="0 0 320 260" width="290" height="236" aria-hidden="true">
+            <!-- Soft cushion shadow -->
+            <ellipse cx="160" cy="226" rx="116" ry="22" fill="#E6C3B4" opacity="0.55" />
+            <!-- Cozy cushion -->
+            <ellipse cx="160" cy="214" rx="108" ry="24" fill="#F8D9E0" stroke="#5A392E" stroke-width="4" />
+            <ellipse cx="160" cy="208" rx="88" ry="14" fill="#FDECF0" opacity="0.7" />
+
+            <!-- Wagging Tail -->
+            <g class="cat-tail" id="catTail">
+              <path
+                d="M206 184 C252 184 268 150 250 124 C242 112 224 116 226 128 C229 144 218 164 196 168"
+                fill="none"
+                stroke="#5A392E"
+                stroke-width="24"
+                stroke-linecap="round"
+              />
+              <path
+                d="M206 184 C252 184 268 150 250 124 C242 112 224 116 226 128 C229 144 218 164 196 168"
+                fill="none"
+                stroke="#F6C89E"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+              <path
+                d="M249 124 C242 113 226 116 226 127"
+                fill="none"
+                stroke="#D99B66"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Cat Whole Body Group -->
+            <g class="cat-body-bounce" id="catBodyGroup">
+              <!-- Torso -->
+              <path
+                d="M106 154 C92 190 96 212 160 212 C224 212 228 190 214 154 C202 128 118 128 106 154 Z"
+                fill="#FCE0C2"
+                stroke="#5A392E"
+                stroke-width="4"
+              />
+              <!-- Belly patch -->
+              <ellipse cx="160" cy="186" rx="34" ry="22" fill="#FFF7EE" />
+              <!-- Cute Collar + Gold Bell -->
+              <path d="M116 146 Q160 164 204 146" fill="none" stroke="#E57A76" stroke-width="11" stroke-linecap="round" />
+              <circle cx="160" cy="160" r="9.5" fill="#F5C96B" stroke="#5A392E" stroke-width="3" />
+              <circle cx="160" cy="161" r="2.2" fill="#5A392E" />
+              <!-- Little seated paws -->
+              <ellipse cx="134" cy="208" rx="16" ry="10" fill="#FFF7EE" stroke="#5A392E" stroke-width="3.6" />
+              <ellipse cx="186" cy="208" rx="16" ry="10" fill="#FFF7EE" stroke="#5A392E" stroke-width="3.6" />
+
+              <!-- Animated swatting paw for laser mode -->
+              <g class="cat-swipe-paw" id="catSwipePaw">
+                <ellipse cx="160" cy="176" rx="17" ry="12" fill="#FFF7EE" stroke="#5A392E" stroke-width="3.4" />
+                <circle cx="160" cy="178" r="5" fill="#F29E9A" />
+                <circle cx="152" cy="172" r="2.6" fill="#F29E9A" />
+                <circle cx="160" cy="170" r="2.6" fill="#F29E9A" />
+                <circle cx="168" cy="172" r="2.6" fill="#F29E9A" />
+              </g>
+
+              <!-- Head Group -->
+              <g class="cat-head" id="catHead">
+                <!-- Left ear -->
+                <g class="cat-ear-l">
+                  <path d="M102 90 L86 30 L138 64 Z" fill="#F6C89E" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M106 76 L97 45 L128 65 Z" fill="#F4A7A6" />
+                </g>
+                <!-- Right ear -->
+                <g class="cat-ear-r">
+                  <path d="M218 90 L234 30 L182 64 Z" fill="#F6C89E" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M214 76 L223 45 L192 65 Z" fill="#F4A7A6" />
+                </g>
+
+                <!-- Party Hat (unlocks at 100% mood!) -->
+                <g class="party-hat" id="partyHat">
+                  <polygon points="160,12 136,56 184,56" fill="#E57A76" stroke="#5A392E" stroke-width="3.6" stroke-linejoin="round" />
+                  <path d="M148 34 L172 34 M142 46 L178 46" stroke="#FCE7A2" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="160" cy="11" r="7.5" fill="#F7C96B" stroke="#5A392E" stroke-width="3" />
+                  <text x="160" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">23</text>
+                </g>
+
+                <!-- Head shape -->
+                <ellipse cx="160" cy="106" rx="64" ry="52" fill="#FCE0C2" stroke="#5A392E" stroke-width="4" />
+                <!-- Tabby stripes -->
+                <path d="M148 58 V74 M160 55 V78 M172 58 V74" stroke="#D99B66" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Side cheek stripes -->
+                <path d="M98 100 L110 103 M99 112 L112 112 M222 100 L210 103 M221 112 L208 112" stroke="#D99B66" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Blush -->
+                <ellipse class="cat-blush" cx="120" cy="118" rx="13" ry="7" fill="#F09490" opacity="0.45" />
+                <ellipse class="cat-blush" cx="200" cy="118" rx="13" ry="7" fill="#F09490" opacity="0.45" />
+
+                <!-- Normal Eye-tracking Eyes -->
+                <g class="cat-eyes-normal">
+                  <circle cx="136" cy="102" r="10.5" fill="#FFFFFF" stroke="#5A392E" stroke-width="2.6" />
+                  <g class="pupil" id="pupilLeft">
+                    <circle cx="136" cy="102" r="6.5" fill="#462B25" />
+                    <circle cx="138.5" cy="99.5" r="2.2" fill="#FFFFFF" />
+                  </g>
+                  <circle cx="184" cy="102" r="10.5" fill="#FFFFFF" stroke="#5A392E" stroke-width="2.6" />
+                  <g class="pupil" id="pupilRight">
+                    <circle cx="184" cy="102" r="6.5" fill="#462B25" />
+                    <circle cx="186.5" cy="99.5" r="2.2" fill="#FFFFFF" />
+                  </g>
+                  <!-- Blink eyelids -->
+                  <rect class="eyelid" x="123" y="90" width="26" height="24" rx="10" fill="#FCE0C2" />
+                  <rect class="eyelid" x="171" y="90" width="26" height="24" rx="10" fill="#FCE0C2" />
+                </g>
+
+                <!-- Happy Squint Eyes (^ ^) -->
+                <g class="cat-eyes-happy">
+                  <path d="M126 105 Q136 92 146 105" fill="none" stroke="#462B25" stroke-width="4.6" stroke-linecap="round" />
+                  <path d="M174 105 Q184 92 194 105" fill="none" stroke="#462B25" stroke-width="4.6" stroke-linecap="round" />
+                </g>
+
+                <!-- Booped X eyes -->
+                <g class="cat-eyes-boop">
+                  <path d="M129 96 L143 108 M143 96 L129 108" stroke="#462B25" stroke-width="3.8" stroke-linecap="round" />
+                  <path d="M177 96 L191 108 M191 96 L177 108" stroke="#462B25" stroke-width="3.8" stroke-linecap="round" />
+                </g>
+
+                <!-- Nose -->
+                <path d="M154 114 L166 114 L160 121 Z" fill="#E57A76" />
+
+                <!-- Mouth (normal vs nom) -->
+                <path class="mouth-normal" d="M150 123 Q155 130 160 123 Q165 130 170 123" fill="none" stroke="#5A392E" stroke-width="3.2" stroke-linecap="round" />
+                <ellipse class="mouth-nom" cx="160" cy="127" rx="7" ry="8" fill="#D96B78" stroke="#5A392E" stroke-width="2.6" />
+
+                <!-- Whiskers -->
+                <g stroke="#5A392E" stroke-width="2.6" stroke-linecap="round" opacity="0.65">
+                  <path d="M106 108 L78 103 M105 117 L76 121" />
+                  <path d="M214 108 L242 103 M215 117 L244 121" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Generous transparent touch hit-zones for mobile taps & rubs -->
+            <g class="cat-hit-zones">
+              <ellipse class="hit-zone" data-zone="head" cx="160" cy="78" rx="46" ry="26" fill="transparent" />
+              <circle class="hit-zone" data-zone="ear" cx="106" cy="54" r="28" fill="transparent" />
+              <circle class="hit-zone" data-zone="ear" cx="214" cy="54" r="28" fill="transparent" />
+              <circle class="hit-zone" data-zone="nose" cx="160" cy="118" r="20" fill="transparent" />
+              <ellipse class="hit-zone" data-zone="belly" cx="160" cy="186" rx="44" ry="26" fill="transparent" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="cat-mini-tip" id="catMiniTip">Tips: usap kepala • colek hidung/perut • seret 🐟 atau 🧶 ke kucing</p>
+
+        <!-- Tactile Action & Draggable Toy Tray -->
+        <div class="cat-actions cat-actions--4">
+          <button type="button" class="action-chip" id="petBtn">
+            <span aria-hidden="true">💕</span>
+            <strong>Elus</strong>
+          </button>
+          <button type="button" class="action-chip drag-toy" id="dragFish" data-toy="fish">
+            <span aria-hidden="true">🐟</span>
+            <strong>Seret Ikan</strong>
+          </button>
+          <button type="button" class="action-chip drag-toy" id="dragYarn" data-toy="yarn">
+            <span aria-hidden="true">🧶</span>
+            <strong>Seret Benang</strong>
+          </button>
+          <button type="button" class="action-chip action-chip--laser" id="laserToggleBtn" aria-pressed="false">
+            <span aria-hidden="true">🔴</span>
+            <strong>Laser</strong>
+          </button>
+        </div>
+
+        <!-- Floating drag ghost for mobile drag & drop -->
+        <span class="drag-ghost" id="dragGhost" aria-hidden="true"></span>
+
+        <!-- Secret Reward Card unlocked at 100% mood (Scratch Card!) -->
+        <div class="reward-card" id="rewardCard" aria-live="polite">
+          <h3 id="rewardTitle">Mood 100%! Kucingnya auto pesta 23 🎉</h3>
+          <p id="rewardText"></p>
+          <p class="scratch-hint" id="scratchHint">Gosok area warna pastel di bawah buat buka hadiah u ✨</p>
+          <div class="scratch-wrap" id="scratchWrap">
+            <div class="voucher">
+              <span class="voucher-label" id="rewardVoucherLabel">KUPON SPESIAL • EDISI 23</span>
+              <strong id="rewardVoucher">5 Kupon Bebas Pilih buat Nisul 🎟️</strong>
+              <small id="rewardNote"></small>
+            </div>
+            <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Area gosok untuk membuka kupon hadiah"></canvas>
+          </div>
+          <button type="button" class="btn-ghost scratch-fallback-btn" id="revealVoucherBtn">
+            Buka Langsung
+          </button>
+
+          <div class="coupon-picker" id="couponPicker">
+            <div class="coupon-list" id="couponList" role="group" aria-label="Pilihan kupon spesial"></div>
+            <p class="coupon-picked-status" id="couponPickedStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Nisul's Little Photo Album (Scrapbook 2x3 Photo Collage) -->
+    <section class="section gallery" id="gallery">
+      <div class="section-head gallery-head reveal">
+        <span class="gallery-title-cat" aria-hidden="true">
+          <svg viewBox="0 0 64 56" width="44" height="38">
+            <path d="M12 28 L9 8 L25 18 H39 L55 8 L52 28 C55 44 45 52 32 52 C19 52 9 44 12 28 Z" fill="#FFFDF8" stroke="#5A392E" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M15 21 L13 13 L21 18 Z" fill="#F4A7A6" />
+            <path d="M49 21 L51 13 L43 18 Z" fill="#F4A7A6" />
+            <circle cx="24" cy="31" r="2.6" fill="#462B25" />
+            <circle cx="40" cy="31" r="2.6" fill="#462B25" />
+            <ellipse cx="17" cy="36" rx="4" ry="2.2" fill="#F29E9A" opacity="0.65" />
+            <ellipse cx="47" cy="36" rx="4" ry="2.2" fill="#F29E9A" opacity="0.65" />
+            <path d="M29 35 L35 35 L32 38.5 Z" fill="#E57A76" />
+            <path d="M27.5 40 Q30 43 32 40 Q34 43 36.5 40" fill="none" stroke="#5A392E" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="eyebrow" id="galleryEyebrow">NISUL'S PHOTO ALBUM</span>
+        <h2 class="section-title" id="galleryTitle">A Little Gallery of U ♡</h2>
+        <p class="section-desc" id="gallerySubtitle">Beberapa foto u yang w kumpulin di sini. Geser ke bawah buat lihat semuanya, seng!</p>
+      </div>
+
+      <div class="album-scrapbook reveal">
+        <!-- Corner & margin scrapbook doodles (outside photo frames) -->
+        <span class="album-doodle album-doodle--paw-tl" aria-hidden="true">🐾</span>
+        <span class="album-doodle album-doodle--paw-tl2" aria-hidden="true">🐾</span>
+        <span class="album-doodle album-doodle--paw-br" aria-hidden="true">🐾</span>
+        <span class="album-doodle album-doodle--cat-tr" aria-hidden="true">
+          <svg viewBox="0 0 64 56" width="44" height="38">
+            <path d="M12 28 L9 8 L25 18 H39 L55 8 L52 28 C55 44 45 52 32 52 C19 52 9 44 12 28 Z" fill="#F2B88C" stroke="#5A392E" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M15 21 L13 13 L21 18 Z" fill="#F4A7A6" />
+            <path d="M49 21 L51 13 L43 18 Z" fill="#F4A7A6" />
+            <path d="M27 18 V24 M32 17 V25 M37 18 V24" stroke="#C9885B" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="24" cy="32" r="2.6" fill="#462B25" />
+            <circle cx="40" cy="32" r="2.6" fill="#462B25" />
+            <ellipse cx="17" cy="37" rx="4" ry="2.2" fill="#E58985" opacity="0.6" />
+            <ellipse cx="47" cy="37" rx="4" ry="2.2" fill="#E58985" opacity="0.6" />
+            <path d="M29 36 L35 36 L32 39.5 Z" fill="#E57A76" />
+            <path d="M27.5 41 Q30 44 32 41 Q34 44 36.5 41" fill="none" stroke="#5A392E" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+
+        <div class="scrapbook-grid" id="scrapbookGrid" role="list" aria-label="Nisul's Little Photo Album"></div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Cat-Postman Letter -->
+    <section class="section letter-section" id="letter">
+      <div class="section-head reveal">
+        <span class="eyebrow" id="letterEyebrow">KUCING POS</span>
+        <h2 class="section-title" id="letterTitle">Ada sedikit catatan buat u</h2>
+      </div>
+
+      <div class="mail-card reveal" id="mailCard">
+        <!-- Sealed view -->
+        <div class="mail-sealed" id="mailSealed">
+          <div class="mail-paw-peek" aria-hidden="true">
+            <svg viewBox="0 0 80 64" width="76" height="60">
+              <rect x="20" y="20" width="40" height="44" rx="20" fill="#FCE0C2" stroke="#5A392E" stroke-width="3.6" />
+              <ellipse cx="40" cy="36" rx="11" ry="8" fill="#F09E9A" />
+              <circle cx="29" cy="24" r="4.5" fill="#F09E9A" />
+              <circle cx="40" cy="20" r="4.5" fill="#F09E9A" />
+              <circle cx="51" cy="24" r="4.5" fill="#F09E9A" />
+            </svg>
+          </div>
+          <div class="mail-envelope-mini" id="mailEnvelopeMini">
+            <div class="mail-flap"></div>
+            <button type="button" class="mail-seal" id="mailSealBtn" aria-label="Buka segel amplop">🐾</button>
+          </div>
+          <p id="mailSealedLabel">Ketuk segel amplopnya buat buka surat</p>
+          <button type="button" class="btn-primary btn-sm" id="openLetterBtn">
+            <span id="openLetterBtnText">Buka Surat</span> 💌
+          </button>
+        </div>
+
+        <!-- Unfolded letter view -->
+        <article class="letter-paper" id="letterPaper">
+          <div class="letter-tape" aria-hidden="true">🐾</div>
+          <p class="letter-salutation" id="letterSalutation"></p>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="letter-closing" id="letterClosing"></p>
+          <p class="letter-signature" id="letterSignature"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Cat-Eared Birthday Cake (23 Edition) -->
+    <section class="section cake-section" id="cakeSection">
+      <div class="section-head reveal">
+        <span class="eyebrow" id="cakeEyebrow">TERAKHIR, MAKE A WISH</span>
+        <h2 class="section-title" id="cakeTitle">Tiup lilin 23 bareng kucing ini</h2>
+        <p class="section-desc" id="cakeHint"></p>
+      </div>
+
+      <div class="cake-card reveal" id="cakeCard">
+        <div class="cake-stage" id="cakeStage" role="group" aria-label="Kue ulang tahun kucing angka 23. Ketuk tiap lilin atau tahan tombol tiup.">
+          <div class="cake-aura" aria-hidden="true"></div>
+          <svg class="cake-svg" viewBox="0 0 320 265" width="280" height="232" aria-hidden="true">
+            <defs>
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe599" stop-opacity="0.92" />
+                <stop offset="65%" stop-color="#ffbb6c" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#ffbb6c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Plate -->
+            <ellipse cx="160" cy="232" rx="122" ry="16" fill="#F2E2D5" stroke="#5A392E" stroke-width="3.6" />
+            <ellipse cx="160" cy="227" rx="96" ry="10" fill="#FFFDF9" />
+
+            <!-- Cake base -->
+            <rect x="74" y="138" width="172" height="86" rx="22" fill="#FFE8DC" stroke="#5A392E" stroke-width="4" />
+            <!-- Cute Cat Ears on Cake -->
+            <path d="M98 140 L92 104 L128 128 Z" fill="#FFF7EE" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+            <path d="M104 134 L100 116 L118 128 Z" fill="#F4A7A6" />
+            <path d="M222 140 L228 104 L192 128 Z" fill="#FFF7EE" stroke="#5A392E" stroke-width="4" stroke-linejoin="round" />
+            <path d="M216 134 L220 116 L202 128 Z" fill="#F4A7A6" />
+
+            <!-- Frosting drips -->
+            <path
+              d="M74 148 Q74 132 96 132 H224 Q246 132 246 148 V156 C244 170 226 170 224 156 C220 144 206 144 202 162 C198 176 180 176 178 158 C174 145 156 146 154 166 C150 178 134 176 132 158 C128 146 112 146 108 162 C104 174 82 172 74 156 Z"
+              fill="#FFFBF5"
+              stroke="#5A392E"
+              stroke-width="3.6"
+              stroke-linejoin="round"
+            />
+
+            <!-- Cute Cat Face on Cake Front -->
+            <circle cx="136" cy="188" r="5" fill="#5A392E" />
+            <circle cx="184" cy="188" r="5" fill="#5A392E" />
+            <ellipse cx="118" cy="196" rx="9" ry="5" fill="#F4A7A6" opacity="0.65" />
+            <ellipse cx="202" cy="196" rx="9" ry="5" fill="#F4A7A6" opacity="0.65" />
+            <path d="M155 193 L165 193 L160 199 Z" fill="#E57A76" />
+            <path d="M151 201 Q155.5 207 160 201 Q164.5 207 169 201" fill="none" stroke="#5A392E" stroke-width="2.8" stroke-linecap="round" />
+
+            <!-- Mini side candle left -->
+            <g class="candle candle-tap" data-candle="2" role="button" tabindex="0" aria-label="Tiup lilin kecil kiri">
+              <rect x="104" y="100" width="9" height="32" rx="4" fill="#A8D4DA" stroke="#5A392E" stroke-width="2.6" />
+              <line x1="108.5" y1="93" x2="108.5" y2="101" stroke="#5A392E" stroke-width="2.2" stroke-linecap="round" />
+              <circle class="flame-halo" cx="108.5" cy="82" r="18" fill="url(#flameGlow)" />
+              <g class="flame" style="--delay: -0.2s">
+                <path d="M108.5 68 C115 78 114 88 108.5 90 C103 88 102 78 108.5 68 Z" fill="#FFAE42" />
+                <path d="M108.5 76 C111.5 81 111 86 108.5 87.5 C106 86 105.5 81 108.5 76 Z" fill="#FFF7D1" />
+              </g>
+              <g class="smoke"><circle cx="108" cy="82" r="4.2" fill="#D5C8C3" /><circle cx="111" cy="72" r="5" fill="#D5C8C3" /><circle cx="106" cy="63" r="6" fill="#D5C8C3" /></g>
+            </g>
+
+            <!-- Number Candle "2" -->
+            <g class="candle candle-tap" data-candle="0" role="button" tabindex="0" aria-label="Tiup lilin angka 2">
+              <line x1="138" y1="62" x2="138" y2="76" stroke="#5A392E" stroke-width="2.8" stroke-linecap="round" />
+              <rect x="133" y="121" width="10" height="12" rx="3" fill="#FFF7EE" stroke="#5A392E" stroke-width="2.4" />
+              <text x="138" y="123" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="60" font-weight="700" fill="#F4A7A6" stroke="#5A392E" stroke-width="4" paint-order="stroke fill">2</text>
+              <circle class="flame-halo" cx="138" cy="50" r="24" fill="url(#flameGlow)" />
+              <g class="flame" style="--delay: 0s">
+                <path d="M138 30 C147 43 146 57 138 60 C130 57 129 43 138 30 Z" fill="#FFAE42" />
+                <path d="M138 41 C142 48 141.5 54 138 57 C134.5 54 134 48 138 41 Z" fill="#FFF7D1" />
+              </g>
+              <g class="smoke"><circle cx="138" cy="52" r="5" fill="#D5C8C3" /><circle cx="133" cy="41" r="6.5" fill="#D5C8C3" /><circle cx="141" cy="31" r="7.5" fill="#D5C8C3" /></g>
+            </g>
+
+            <!-- Number Candle "3" -->
+            <g class="candle candle-tap" data-candle="1" role="button" tabindex="0" aria-label="Tiup lilin angka 3">
+              <line x1="181" y1="62" x2="181" y2="76" stroke="#5A392E" stroke-width="2.8" stroke-linecap="round" />
+              <rect x="176" y="121" width="10" height="12" rx="3" fill="#FFF7EE" stroke="#5A392E" stroke-width="2.4" />
+              <text x="181" y="123" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="60" font-weight="700" fill="#FCE09B" stroke="#5A392E" stroke-width="4" paint-order="stroke fill">3</text>
+              <circle class="flame-halo" cx="181" cy="50" r="24" fill="url(#flameGlow)" />
+              <g class="flame" style="--delay: -0.42s">
+                <path d="M181 30 C190 43 189 57 181 60 C173 57 172 43 181 30 Z" fill="#FFAE42" />
+                <path d="M181 41 C185 48 184.5 54 181 57 C177.5 54 177 48 181 41 Z" fill="#FFF7D1" />
+              </g>
+              <g class="smoke"><circle cx="181" cy="52" r="5" fill="#D5C8C3" /><circle cx="185" cy="41" r="6.5" fill="#D5C8C3" /><circle cx="177" cy="31" r="7.5" fill="#D5C8C3" /></g>
+            </g>
+
+            <!-- Mini side candle right -->
+            <g class="candle candle-tap" data-candle="3" role="button" tabindex="0" aria-label="Tiup lilin kecil kanan">
+              <rect x="207" y="100" width="9" height="32" rx="4" fill="#F8D9E0" stroke="#5A392E" stroke-width="2.6" />
+              <line x1="211.5" y1="93" x2="211.5" y2="101" stroke="#5A392E" stroke-width="2.2" stroke-linecap="round" />
+              <circle class="flame-halo" cx="211.5" cy="82" r="18" fill="url(#flameGlow)" />
+              <g class="flame" style="--delay: -0.68s">
+                <path d="M211.5 68 C218 78 217 88 211.5 90 C206 88 205 78 211.5 68 Z" fill="#FFAE42" />
+                <path d="M211.5 76 C214.5 81 214 86 211.5 87.5 C209 86 208.5 81 211.5 76 Z" fill="#FFF7D1" />
+              </g>
+              <g class="smoke"><circle cx="211" cy="82" r="4.2" fill="#D5C8C3" /><circle cx="208" cy="72" r="5" fill="#D5C8C3" /><circle cx="214" cy="63" r="6" fill="#D5C8C3" /></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Hold-to-blow meter -->
+        <div class="blow-meter-wrap" id="blowMeterWrap">
+          <div class="blow-meter-label">
+            <span id="blowProgressLabel">Kekuatan tiupan</span>
+            <strong id="blowStatusText">0%</strong>
+          </div>
+          <div class="blow-meter-track">
+            <div class="blow-meter-fill" id="blowMeterFill"></div>
+          </div>
+        </div>
+
+        <button type="button" id="blowBtn" class="btn-primary blow-btn">
+          <span id="blowBtnText">Tahan buat Tiup</span> 🕯️
+        </button>
+
+        <div class="wish-reveal" id="wishReveal" aria-live="polite">
+          <h3 id="wishTitle"></h3>
+          <p id="wishText"></p>
+          <ul class="wish-list" id="wishList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <p class="footer-note" id="footerNote"></p>
+      <p class="footer-sender" id="footerSender"></p>
+      <button type="button" id="replayOpeningBtn" class="btn-ghost">Masukin Kucing ke Kotak Lagi</button>
+    </footer>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan penuh foto" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Foto sebelumnya">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-media" id="lightboxMedia">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <figcaption>
+        <span id="lightboxCaption"></span>
+        <small id="lightboxCounter"></small>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Foto berikutnya">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <audio id="customAudio" loop preload="none"></audio>
+
+  <script src="./config.js"></script>
+  <script src="./interactions.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
